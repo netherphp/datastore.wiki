@@ -1,280 +1,343 @@
-## __Construct
-```
-new Datastore( iterable Input ): void;
+## `__Construct`
+```php
+new Datastore( iterable $Input ): void;
 ```
 
 No info provided.
 
 
-## Import
-```
-$Data->Import( iterable Input ): static;
+
+## `Import`
+```php
+$Data->Import( iterable $Input ): static;
 ```
 
 Populate the internal dataset with the specified data.
 
 
-## Load
-```
-$Data->Load( string Filename ): static;
+
+## `Load`
+```php
+$Data->Load( string $Filename ): static;
 ```
 
 Populate the internal dataset from a file on disk (.json or .phson).
 
 
-## Export
-```
+
+## `Export`
+```php
 $Data->Export( void ): array;
 ```
 
 Return the internal dataset array.
 
 
-## Write
-```
-$Data->Write( string Filename ): static;
+
+## `Write`
+```php
+$Data->Write( string $Filename ): static;
 ```
 
 Write this dataset to a file on disk (.json or .phson).
 
 
-## IsEmpty
-```
+
+## `IsEmpty`
+```php
 $Data->IsEmpty( void ): bool;
 ```
 
 Check if the dataset has had anything put into it.
 
 
-## IsList
-```
+
+## `IsList`
+```php
 $Data->IsList( void ): bool;
 ```
 
 Check if this dataset is a "list" meaning cleanly numerically indexed.
 
 
-## Count
-```
+
+## `Count`
+```php
 $Data->Count( void ): int;
 ```
 
 Get how many items are in this dataset.
 
 
-## Has
-```
-$Data->Has( string|int Key ): bool;
+
+## `Has`
+```php
+$Data->Has( string|int $Key ): bool;
 ```
 
 Check if a key exists in the dataset.
 
 
-## Get
-```
-$Data->Get( string|int Key, mixed Default ): mixed;
+
+## `Get`
+```php
+$Data->Get( string|int $Key, mixed $Default ): mixed;
 ```
 
 Retrieve a key-value if it exists, otherwise return default value.
 
 
-## Define
-```
-$Data->Define( string|int Key, mixed Value ): static;
+
+## `Define`
+```php
+$Data->Define( string|int $Key, mixed $Value ): static;
 ```
 
 Set a key-value only if the key does not already exist.
 
 
-## Set
-```
-$Data->Set( string|int Key, mixed Value ): static;
+
+## `Set`
+```php
+$Data->Set( string|int $Key, mixed $Value ): static;
 ```
 
 Set a specific key-value.
 
 
-## Unset
-```
-$Data->Unset( string|int Key ): static;
+
+## `Unset`
+```php
+$Data->Unset( string|int $Key ): static;
 ```
 
 Unset a specific key-value.
 
 
-## Clear
-```
+
+## `Clear`
+```php
 $Data->Clear( void ): static;
 ```
 
 Empty the entire dataset.
 
 
-## Copy
-```
+
+## `Copy`
+```php
 $Data->Copy( void ): static;
 ```
 
 Perform a shallow copy of the dataset.
 
 
-## Shuffle
-```
+
+## `Shuffle`
+```php
 $Data->Shuffle( void ): static;
 ```
 
 Sort the dataset by its keys.
 
 
-## SortByKey
-```
-$Data->SortByKey( ?callable Func ): static;
+* `$Func`: `fn(mixed $A, mixed $B): int`
+
+
+## `SortByKey`
+```php
+$Data->SortByKey( ?callable $Func ): static;
 ```
 
 Sort the dataset by its keys.
 
 
-## SortByValue
-```
-$Data->SortByValue( ?callable Func ): static;
+* `$Func`: `fn(mixed $A, mixed $B): int`
+
+
+## `SortByValue`
+```php
+$Data->SortByValue( ?callable $Func ): static;
 ```
 
 Sort the dataset by its values.
 
 
-## Push
-```
-$Data->Push( mixed Value ): static;
+* `$Func`: `fn(mixed $A, mixed $B): int`
+
+
+## `Push`
+```php
+$Data->Push( mixed $Value ): static;
 ```
 
 Push a new item onto the end of the dataset.
 
 
-## Pop
-```
+
+## `Pop`
+```php
 $Data->Pop( void ): mixed;
 ```
 
 Pop an item off the end of the dataset.
 
 
-## PushFirst
-```
-$Data->PushFirst( mixed Value ): static;
+
+## `PushFirst`
+```php
+$Data->PushFirst( mixed $Value ): static;
 ```
 
 Push a new item onto the start of the dataset.
 
 
-## PopFirst
-```
+
+## `PopFirst`
+```php
 $Data->PopFirst( void ): mixed;
 ```
 
 Pop an item off the start of the dataset.
 
 
-## Each
-```
-$Data->Each( callable Func, mixed Args ): static;
-```
 
-Run specified callable for every item in this dataset.
-
-
-## EachKeyValue
-```
-$Data->EachKeyValue( callable Func, mixed Args ): static;
+## `Each`
+```php
+$Data->Each( callable $Func, mixed $Args ): static;
 ```
 
 Run specified callable for every item in this dataset.
 
 
-## Filter
+* `$Func`: `fn(mixed $Value): void`
+
+
+## `EachKeyValue`
+```php
+$Data->EachKeyValue( callable $Func, mixed $Args ): static;
 ```
-$Data->Filter( callable Func ): static;
+
+Run specified callable for every item in this dataset.
+
+
+* `$Func`: `fn(mixed $Key, mixed $Value): void`
+
+
+## `Filter`
+```php
+$Data->Filter( callable $Func ): static;
 ```
 
 Modify this dataset using specified filter callable.
 
 
-## FilterKeyValue
-```
-$Data->FilterKeyValue( callable Func ): static;
+* `$Func`: `fn(mixed $Value): bool $Keep`
+
+
+## `FilterKeyValue`
+```php
+$Data->FilterKeyValue( callable $Func ): static;
 ```
 
 Modify this dataset using specified filter callable.
 
 
-## Distill
-```
-$Data->Distill( callable Func ): static;
-```
-
-Distill a new dataset using specified filter callable.
+* `$Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
 
 
-## DistillKeyValue
-```
-$Data->DistillKeyValue( callable Func ): static;
+## `Distill`
+```php
+$Data->Distill( callable $Func ): static;
 ```
 
 Distill a new dataset using specified filter callable.
 
 
-## Map
+* `$Func`: `fn(mixed $Value): bool $Keep`
+
+
+## `DistillKeyValue`
+```php
+$Data->DistillKeyValue( callable $Func ): static;
 ```
-$Data->Map( callable FnVal ): static;
+
+Distill a new dataset using specified filter callable.
+
+
+* `$Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+
+
+## `Map`
+```php
+$Data->Map( callable $FnVal ): static;
 ```
 
 Map a new dataset mapped using specified callable.
 
 
-## MapKeyValue
-```
-$Data->MapKeyValue( callable FnKeyVal ): static;
+* `$Func`: `fn(mixed $Value): mixed $ValueUpdate`
+
+
+## `MapKeyValue`
+```php
+$Data->MapKeyValue( callable $FnKeyVal ): static;
 ```
 
 Map a new dataset mapped using specified callable.
 
 
-## Remap
-```
-$Data->Remap( callable FnKey ): static;
-```
-
-Remap this dataset using specified callable.
+* `$Func`: `fn(mixed $Key, mixed $Value): mixed $ValueUpdate`
 
 
-## RemapKeyValue
-```
-$Data->RemapKeyValue( callable FnKeyVal ): static;
+## `Remap`
+```php
+$Data->Remap( callable $FnKey ): static;
 ```
 
 Remap this dataset using specified callable.
 
 
-## Reindex
+* `$Func`: `fn(mixed $Value): mixed $ValueUpdate`
+
+
+## `RemapKeyValue`
+```php
+$Data->RemapKeyValue( callable $FnKeyVal ): static;
 ```
+
+Remap this dataset using specified callable.
+
+
+* `$Func`: `fn(mixed $Key, mixed $Value): mixed $ValueUpdate`
+
+
+## `Reindex`
+```php
 $Data->Reindex( void ): static;
 ```
 
 Reindex dataset into cleanly numerically indexed list.
 
 
-## ReindexKeyValue
-```
-$Data->ReindexKeyValue( callable Func ): static;
+
+## `ReindexKeyValue`
+```php
+$Data->ReindexKeyValue( callable $Func ): static;
 ```
 
 Reindex this dataset using the specified callable.
 
 
-## New
-```
-Datastore::New( iterable Input ): static;
+* `$Func`: `fn(mixed $Key, mixed $Value): int|string|array<k,v>|NULL|FALSE`
+
+
+## `New`
+```php
+Datastore::New( iterable $Input ): static;
 ```
 
 Factory style constructor.
+
 
 
