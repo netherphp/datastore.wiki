@@ -141,7 +141,10 @@ $Data->Shuffle( void ): static;
 Sort the dataset by its keys.
 
 
-* `$Func`: `fn(mixed $A, mixed $B): int`
+> `Func`: `fn(mixed $A, mixed $B): int`
+
+
+
 
 
 ## `SortByKey`
@@ -152,7 +155,10 @@ $Data->SortByKey( ?callable $Func ): static;
 Sort the dataset by its keys.
 
 
-* `$Func`: `fn(mixed $A, mixed $B): int`
+> `Func`: `fn(mixed $A, mixed $B): int`
+
+
+
 
 
 ## `SortByValue`
@@ -163,7 +169,10 @@ $Data->SortByValue( ?callable $Func ): static;
 Sort the dataset by its values.
 
 
-* `$Func`: `fn(mixed $A, mixed $B): int`
+> `Func`: `fn(mixed $A, mixed $B): int`
+
+
+
 
 
 ## `Push`
@@ -210,7 +219,10 @@ $Data->Each( callable $Func, mixed $Args ): static;
 Run specified callable for every item in this dataset.
 
 
-* `$Func`: `fn(mixed $Value): void`
+> `Func`: `fn(mixed $Value): void`
+
+
+
 
 
 ## `EachKeyValue`
@@ -221,7 +233,10 @@ $Data->EachKeyValue( callable $Func, mixed $Args ): static;
 Run specified callable for every item in this dataset.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): void`
+> `Func`: `fn(mixed $Key, mixed $Value): void`
+
+
+
 
 
 ## `Filter`
@@ -232,7 +247,10 @@ $Data->Filter( callable $Func ): static;
 Modify this dataset using specified filter callable.
 
 
-* `$Func`: `fn(mixed $Value): bool $Keep`
+> `Func`: `fn(mixed $Value): bool $Keep`
+
+
+
 
 
 ## `FilterKeyValue`
@@ -243,7 +261,10 @@ $Data->FilterKeyValue( callable $Func ): static;
 Modify this dataset using specified filter callable.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+> `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+
+
+
 
 
 ## `Distill`
@@ -254,7 +275,10 @@ $Data->Distill( callable $Func ): static;
 Distill a new dataset using specified filter callable.
 
 
-* `$Func`: `fn(mixed $Value): bool $Keep`
+> `Func`: `fn(mixed $Value): bool $Keep`
+
+
+
 
 
 ## `DistillKeyValue`
@@ -265,51 +289,66 @@ $Data->DistillKeyValue( callable $Func ): static;
 Distill a new dataset using specified filter callable.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+> `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+
+
+
 
 
 ## `Map`
 ```php
-$Data->Map( callable $FnVal ): static;
+$Data->Map( callable $Func ): static;
 ```
 
 Map a new dataset mapped using specified callable.
 
 
-* `$Func`: `fn(mixed $Value): mixed $ValueUpdate`
+> `Func`: `fn(mixed $Value): mixed`
+
+
+
 
 
 ## `MapKeyValue`
 ```php
-$Data->MapKeyValue( callable $FnKeyVal ): static;
+$Data->MapKeyValue( callable $Func ): static;
 ```
 
 Map a new dataset mapped using specified callable.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): mixed $ValueUpdate`
+> `Func`: `fn(mixed $Key, mixed $Value): mixed`
+
+
+
 
 
 ## `Remap`
 ```php
-$Data->Remap( callable $FnKey ): static;
+$Data->Remap( callable $Func ): static;
 ```
 
 Remap this dataset using specified callable.
 
 
-* `$Func`: `fn(mixed $Value): mixed $ValueUpdate`
+> `Func`: `fn(mixed $Value): mixed`
+
+
+
 
 
 ## `RemapKeyValue`
 ```php
-$Data->RemapKeyValue( callable $FnKeyVal ): static;
+$Data->RemapKeyValue( callable $Func ): static;
 ```
 
 Remap this dataset using specified callable.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): mixed $ValueUpdate`
+> `Func`: `fn(mixed $Key, mixed $Value): mixed`
+
+
+
 
 
 ## `Reindex`
@@ -329,7 +368,22 @@ $Data->ReindexKeyValue( callable $Func ): static;
 Reindex this dataset using the specified callable.
 
 
-* `$Func`: `fn(mixed $Key, mixed $Value): int|string|array<k,v>|NULL|FALSE`
+> `Func`: `fn(mixed $Key, mixed $Value): NULL`
+
+Leave key and value unchanged.
+
+> `Func`: `fn(mixed $Key, mixed $Value): FALSE`
+
+Remove key and data from set.
+
+> `Func`: `fn(mixed $Key, mixed $Value): int|string`
+
+Move existing data to specified key.
+
+> `Func`: `fn(mixed $Key, mixed $Value): array<k,v>`
+
+Move data to the specified key with the specified data.
+
 
 
 ## `New`
