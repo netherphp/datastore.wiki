@@ -1,5 +1,5 @@
 ```
-new Datastore( iterable Input ): mixed;
+new Datastore( iterable Input ): void;
 ```
 
 No info provided.
