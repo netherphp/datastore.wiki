@@ -202,7 +202,7 @@ Reindex this dataset using the specified callable.
 
 --------
 
-> ->**`New`(** *`iterable Input`* **):** *`static`*;
+> ::**`New`(** *`iterable Input`* **):** *`static`*;
 
 Factory style constructor.
 
