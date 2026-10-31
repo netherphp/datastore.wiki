@@ -6,14 +6,12 @@ new Datastore( iterable $Input ): void;
 No info provided.
 
 
-
 ## `Import`
 ```php
 $Data->Import( iterable $Input ): static;
 ```
 
 Populate the internal dataset with the specified data.
-
 
 
 ## `Load`
@@ -24,14 +22,12 @@ $Data->Load( string $Filename ): static;
 Populate the internal dataset from a file on disk (.json or .phson).
 
 
-
 ## `Export`
 ```php
 $Data->Export( void ): array;
 ```
 
 Return the internal dataset array.
-
 
 
 ## `Write`
@@ -42,14 +38,12 @@ $Data->Write( string $Filename ): static;
 Write this dataset to a file on disk (.json or .phson).
 
 
-
 ## `IsEmpty`
 ```php
 $Data->IsEmpty( void ): bool;
 ```
 
 Check if the dataset has had anything put into it.
-
 
 
 ## `IsList`
@@ -60,14 +54,12 @@ $Data->IsList( void ): bool;
 Check if this dataset is a "list" meaning cleanly numerically indexed.
 
 
-
 ## `Count`
 ```php
 $Data->Count( void ): int;
 ```
 
 Get how many items are in this dataset.
-
 
 
 ## `Has`
@@ -78,14 +70,12 @@ $Data->Has( string|int $Key ): bool;
 Check if a key exists in the dataset.
 
 
-
 ## `Get`
 ```php
 $Data->Get( string|int $Key, mixed $Default ): mixed;
 ```
 
 Retrieve a key-value if it exists, otherwise return default value.
-
 
 
 ## `Define`
@@ -96,14 +86,12 @@ $Data->Define( string|int $Key, mixed $Value ): static;
 Set a key-value only if the key does not already exist.
 
 
-
 ## `Set`
 ```php
 $Data->Set( string|int $Key, mixed $Value ): static;
 ```
 
 Set a specific key-value.
-
 
 
 ## `Unset`
@@ -114,14 +102,12 @@ $Data->Unset( string|int $Key ): static;
 Unset a specific key-value.
 
 
-
 ## `Clear`
 ```php
 $Data->Clear( void ): static;
 ```
 
 Empty the entire dataset.
-
 
 
 ## `Copy`
@@ -132,19 +118,12 @@ $Data->Copy( void ): static;
 Perform a shallow copy of the dataset.
 
 
-
 ## `Shuffle`
 ```php
 $Data->Shuffle( void ): static;
 ```
 
 Sort the dataset by its keys.
-
-
-> `Func`: `fn(mixed $A, mixed $B): int`
-
-
-
 
 
 ## `SortByKey`
@@ -154,10 +133,7 @@ $Data->SortByKey( ?callable $Func ): static;
 
 Sort the dataset by its keys.
 
-
 > `Func`: `fn(mixed $A, mixed $B): int`
-
-
 
 
 
@@ -168,10 +144,7 @@ $Data->SortByValue( ?callable $Func ): static;
 
 Sort the dataset by its values.
 
-
 > `Func`: `fn(mixed $A, mixed $B): int`
-
-
 
 
 
@@ -183,14 +156,12 @@ $Data->Push( mixed $Value ): static;
 Push a new item onto the end of the dataset.
 
 
-
 ## `Pop`
 ```php
 $Data->Pop( void ): mixed;
 ```
 
 Pop an item off the end of the dataset.
-
 
 
 ## `PushFirst`
@@ -201,14 +172,12 @@ $Data->PushFirst( mixed $Value ): static;
 Push a new item onto the start of the dataset.
 
 
-
 ## `PopFirst`
 ```php
 $Data->PopFirst( void ): mixed;
 ```
 
 Pop an item off the start of the dataset.
-
 
 
 ## `Each`
@@ -218,10 +187,7 @@ $Data->Each( callable $Func, mixed $Args ): static;
 
 Run specified callable for every item in this dataset.
 
-
 > `Func`: `fn(mixed $Value): void`
-
-
 
 
 
@@ -232,10 +198,7 @@ $Data->EachKeyValue( callable $Func, mixed $Args ): static;
 
 Run specified callable for every item in this dataset.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): void`
-
-
 
 
 
@@ -246,10 +209,7 @@ $Data->Filter( callable $Func ): static;
 
 Modify this dataset using specified filter callable.
 
-
 > `Func`: `fn(mixed $Value): bool $Keep`
-
-
 
 
 
@@ -260,10 +220,7 @@ $Data->FilterKeyValue( callable $Func ): static;
 
 Modify this dataset using specified filter callable.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
-
-
 
 
 
@@ -274,10 +231,7 @@ $Data->Distill( callable $Func ): static;
 
 Distill a new dataset using specified filter callable.
 
-
 > `Func`: `fn(mixed $Value): bool $Keep`
-
-
 
 
 
@@ -288,10 +242,7 @@ $Data->DistillKeyValue( callable $Func ): static;
 
 Distill a new dataset using specified filter callable.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
-
-
 
 
 
@@ -302,10 +253,7 @@ $Data->Map( callable $Func ): static;
 
 Map a new dataset mapped using specified callable.
 
-
 > `Func`: `fn(mixed $Value): mixed`
-
-
 
 
 
@@ -316,10 +264,7 @@ $Data->MapKeyValue( callable $Func ): static;
 
 Map a new dataset mapped using specified callable.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): mixed`
-
-
 
 
 
@@ -330,10 +275,7 @@ $Data->Remap( callable $Func ): static;
 
 Remap this dataset using specified callable.
 
-
 > `Func`: `fn(mixed $Value): mixed`
-
-
 
 
 
@@ -344,10 +286,7 @@ $Data->RemapKeyValue( callable $Func ): static;
 
 Remap this dataset using specified callable.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): mixed`
-
-
 
 
 
@@ -359,7 +298,6 @@ $Data->Reindex( void ): static;
 Reindex dataset into cleanly numerically indexed list.
 
 
-
 ## `ReindexKeyValue`
 ```php
 $Data->ReindexKeyValue( callable $Func ): static;
@@ -367,23 +305,18 @@ $Data->ReindexKeyValue( callable $Func ): static;
 
 Reindex this dataset using the specified callable.
 
-
 > `Func`: `fn(mixed $Key, mixed $Value): NULL`
 
 Leave key and value unchanged.
-
 > `Func`: `fn(mixed $Key, mixed $Value): FALSE`
 
 Remove key and data from set.
-
 > `Func`: `fn(mixed $Key, mixed $Value): int|string`
 
 Move existing data to specified key.
-
 > `Func`: `fn(mixed $Key, mixed $Value): array<k,v>`
 
 Move data to the specified key with the specified data.
-
 
 
 ## `New`
@@ -392,6 +325,5 @@ Datastore::New( iterable $Input ): static;
 ```
 
 Factory style constructor.
-
 
 
