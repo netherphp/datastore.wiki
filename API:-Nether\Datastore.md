@@ -1,5 +1,5 @@
 ```
-$Data->__Construct( iterable Input ): mixed;
+new Datastore( iterable Input ): mixed;
 ```
 
 No info provided.
