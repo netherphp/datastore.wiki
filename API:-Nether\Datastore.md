@@ -1,6 +1,3 @@
-Welcome to the datastore wiki!
-## Class: `Nether\Datastore`
-
 ```php
 public function
 __Construct(iterable Input):
