@@ -120,28 +120,60 @@ Modify this dataset using specified filter callable.
 
 
 
-## `FirstKey`
-```php
-$Data->FirstKey( void ): mixed;
-```
-
-Return the first key in this dataset.
-
-
-## `FirstValue`
-```php
-$Data->FirstValue( void ): mixed;
-```
-
-Return the first value in this dataset.
-
-
 ## `Get`
 ```php
 $Data->Get( string|int $Key, mixed $Default ): mixed;
 ```
 
 Retrieve a key-value if it exists, otherwise return default value.
+
+
+## `GetFirstKey`
+```php
+$Data->GetFirstKey( void ): mixed;
+```
+
+Return the first key in this dataset.
+
+
+## `GetFirstValue`
+```php
+$Data->GetFirstValue( void ): mixed;
+```
+
+Return the first value in this dataset.
+
+
+## `GetKeys`
+```php
+$Data->GetKeys( void ): static;
+```
+
+Return a list of the keys in this dataset.
+
+
+## `GetLastKey`
+```php
+$Data->GetLastKey( void ): mixed;
+```
+
+Return the first key in this dataset.
+
+
+## `GetLastValue`
+```php
+$Data->GetLastValue( void ): mixed;
+```
+
+Return the last value in this dataset.
+
+
+## `GetValues`
+```php
+$Data->GetValues( void ): static;
+```
+
+Return a list of the values in this dataset.
 
 
 ## `Has`
@@ -182,30 +214,6 @@ $Data->Join( string $Delim ): string;
 ```
 
 Join together as a string using specified delimiter.
-
-
-## `Keys`
-```php
-$Data->Keys( void ): static;
-```
-
-Return a list of the keys in this dataset.
-
-
-## `LastKey`
-```php
-$Data->LastKey( void ): mixed;
-```
-
-Return the first key in this dataset.
-
-
-## `LastValue`
-```php
-$Data->LastValue( void ): mixed;
-```
-
-Return the last value in this dataset.
 
 
 ## `Load`
@@ -381,14 +389,6 @@ $Data->Unset( string|int $Key ): static;
 ```
 
 Unset a specific key-value.
-
-
-## `Values`
-```php
-$Data->Values( void ): static;
-```
-
-Return a list of the values in this dataset.
 
 
 ## `Write`
