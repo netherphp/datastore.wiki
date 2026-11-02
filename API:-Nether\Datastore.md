@@ -200,6 +200,22 @@ $Data->IsEmpty( void ): bool;
 Check if the dataset has had anything put into it.
 
 
+## `IsFirstKey`
+```php
+$Data->IsFirstKey( string|int $Key ): bool;
+```
+
+Check if the specified key is the first in this dataset.
+
+
+## `IsLastKey`
+```php
+$Data->IsLastKey( string|int $Key ): bool;
+```
+
+Check if the specified key is the last in this dataset.
+
+
 ## `IsList`
 ```php
 $Data->IsList( void ): bool;
