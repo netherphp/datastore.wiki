@@ -180,6 +180,54 @@ $Data->PopFirst( void ): mixed;
 Pop an item off the start of the dataset.
 
 
+## `Merge`
+```php
+$Data->Merge( void ): static;
+```
+
+Append input to end of dataset overwriting existing keys.
+
+
+## `MergeStart`
+```php
+$Data->MergeStart( void ): static;
+```
+
+Prepend input to start of dataset overwriting existing keys.
+
+
+## `Blend`
+```php
+$Data->Blend( void ): static;
+```
+
+Append input to end of dataset without overwriting existing keys.
+
+
+## `BlendStart`
+```php
+$Data->BlendStart( void ): static;
+```
+
+Prepend input to start of dataset without overwriting existing keys.
+
+
+## `Keys`
+```php
+$Data->Keys( void ): static;
+```
+
+Return a list of the keys in this dataset.
+
+
+## `Join`
+```php
+$Data->Join( string $Delim ): string;
+```
+
+Join together as a string using specified delimiter.
+
+
 ## `Each`
 ```php
 $Data->Each( callable $Func, mixed $Args ): static;
@@ -325,5 +373,13 @@ Datastore::New( iterable $Input ): static;
 ```
 
 Factory style constructor.
+
+
+## `FromString`
+```php
+Datastore::FromString( string $Input, string $Delim ): static;
+```
+
+Factory to create datastore by string explosion.
 
 
