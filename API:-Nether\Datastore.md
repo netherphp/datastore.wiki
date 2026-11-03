@@ -1,6 +1,6 @@
 ## `Blend`
 ```php
-$Data->Blend( iterable $Input ): static;
+$Data->Blend( mixed $Input ): static;
 ```
 
 Append input to end of dataset without overwriting existing keys.
@@ -8,7 +8,7 @@ Append input to end of dataset without overwriting existing keys.
 
 ## `BlendStart`
 ```php
-$Data->BlendStart( iterable $Input ): static;
+$Data->BlendStart( mixed $Input ): static;
 ```
 
 Prepend input to start of dataset without overwriting existing keys.
@@ -40,7 +40,7 @@ Get how many items are in this dataset.
 
 ## `Define`
 ```php
-$Data->Define( string|int $Key, mixed $Value ): static;
+$Data->Define( mixed $Key, mixed $Value ): static;
 ```
 
 Set a key-value only if the key does not already exist.
@@ -48,7 +48,7 @@ Set a key-value only if the key does not already exist.
 
 ## `Distill`
 ```php
-$Data->Distill( callable $Func ): static;
+$Data->Distill( mixed $Func ): static;
 ```
 
 Distill a new dataset using specified filter callable.
@@ -59,7 +59,7 @@ Distill a new dataset using specified filter callable.
 
 ## `DistillKeyValue`
 ```php
-$Data->DistillKeyValue( callable $Func ): static;
+$Data->DistillKeyValue( mixed $Func ): static;
 ```
 
 Distill a new dataset using specified filter callable.
@@ -70,7 +70,7 @@ Distill a new dataset using specified filter callable.
 
 ## `Each`
 ```php
-$Data->Each( callable $Func, mixed $Args ): static;
+$Data->Each( mixed $Func, mixed $Args ): static;
 ```
 
 Run specified callable for every item in this dataset.
@@ -81,7 +81,7 @@ Run specified callable for every item in this dataset.
 
 ## `EachKeyValue`
 ```php
-$Data->EachKeyValue( callable $Func, mixed $Args ): static;
+$Data->EachKeyValue( mixed $Func, mixed $Args ): static;
 ```
 
 Run specified callable for every item in this dataset.
@@ -100,7 +100,7 @@ Return the internal dataset array.
 
 ## `Filter`
 ```php
-$Data->Filter( callable $Func ): static;
+$Data->Filter( mixed $Func ): static;
 ```
 
 Modify this dataset using specified filter callable.
@@ -111,7 +111,7 @@ Modify this dataset using specified filter callable.
 
 ## `FilterKeyValue`
 ```php
-$Data->FilterKeyValue( callable $Func ): static;
+$Data->FilterKeyValue( mixed $Func ): static;
 ```
 
 Modify this dataset using specified filter callable.
@@ -122,7 +122,7 @@ Modify this dataset using specified filter callable.
 
 ## `Get`
 ```php
-$Data->Get( string|int $Key, mixed $Default ): mixed;
+$Data->Get( mixed $Key, mixed $Default ): mixed;
 ```
 
 Retrieve a key-value if it exists, otherwise return default value.
@@ -178,7 +178,7 @@ Return a list of the values in this dataset.
 
 ## `Has`
 ```php
-$Data->Has( string|int $Key ): bool;
+$Data->Has( mixed $Key ): bool;
 ```
 
 Check if a key exists in the dataset.
@@ -186,7 +186,7 @@ Check if a key exists in the dataset.
 
 ## `Import`
 ```php
-$Data->Import( iterable $Input ): static;
+$Data->Import( mixed $Input ): static;
 ```
 
 Populate the internal dataset with the specified data.
@@ -200,9 +200,17 @@ $Data->IsEmpty( void ): bool;
 Check if the dataset has had anything put into it.
 
 
+## `IsFalse`
+```php
+$Data->IsFalse( mixed $Key, mixed $Undefined ): bool;
+```
+
+No info provided.
+
+
 ## `IsFirstKey`
 ```php
-$Data->IsFirstKey( string|int $Key ): bool;
+$Data->IsFirstKey( mixed $Key ): bool;
 ```
 
 Check if the specified key is the first in this dataset.
@@ -210,7 +218,7 @@ Check if the specified key is the first in this dataset.
 
 ## `IsLastKey`
 ```php
-$Data->IsLastKey( string|int $Key ): bool;
+$Data->IsLastKey( mixed $Key ): bool;
 ```
 
 Check if the specified key is the last in this dataset.
@@ -224,9 +232,25 @@ $Data->IsList( void ): bool;
 Check if this dataset is a "list" meaning cleanly numerically indexed.
 
 
+## `IsNull`
+```php
+$Data->IsNull( mixed $Key ): bool;
+```
+
+No info provided.
+
+
+## `IsTrue`
+```php
+$Data->IsTrue( mixed $Key, mixed $Undefined ): bool;
+```
+
+No info provided.
+
+
 ## `Join`
 ```php
-$Data->Join( string $Delim ): string;
+$Data->Join( mixed $Delim ): string;
 ```
 
 Join together as a string using specified delimiter.
@@ -234,7 +258,7 @@ Join together as a string using specified delimiter.
 
 ## `Load`
 ```php
-$Data->Load( string $Filename ): static;
+$Data->Load( mixed $Filename ): static;
 ```
 
 Populate the internal dataset from a file on disk (.json or .phson).
@@ -242,7 +266,7 @@ Populate the internal dataset from a file on disk (.json or .phson).
 
 ## `Map`
 ```php
-$Data->Map( callable $Func ): static;
+$Data->Map( mixed $Func ): static;
 ```
 
 Map a new dataset mapped using specified callable.
@@ -253,7 +277,7 @@ Map a new dataset mapped using specified callable.
 
 ## `MapKeyValue`
 ```php
-$Data->MapKeyValue( callable $Func ): static;
+$Data->MapKeyValue( mixed $Func ): static;
 ```
 
 Map a new dataset mapped using specified callable.
@@ -264,7 +288,7 @@ Map a new dataset mapped using specified callable.
 
 ## `Merge`
 ```php
-$Data->Merge( iterable $Input ): static;
+$Data->Merge( mixed $Input ): static;
 ```
 
 Append input to end of dataset overwriting existing keys.
@@ -272,7 +296,7 @@ Append input to end of dataset overwriting existing keys.
 
 ## `MergeStart`
 ```php
-$Data->MergeStart( iterable $Input ): static;
+$Data->MergeStart( mixed $Input ): static;
 ```
 
 Prepend input to start of dataset overwriting existing keys.
@@ -320,7 +344,7 @@ Reindex dataset into cleanly numerically indexed list.
 
 ## `ReindexKeyValue`
 ```php
-$Data->ReindexKeyValue( callable $Func ): static;
+$Data->ReindexKeyValue( mixed $Func ): static;
 ```
 
 Reindex this dataset using the specified callable.
@@ -341,7 +365,7 @@ Move data to the specified key with the specified data.
 
 ## `Remap`
 ```php
-$Data->Remap( callable $Func ): static;
+$Data->Remap( mixed $Func ): static;
 ```
 
 Remap this dataset using specified callable.
@@ -352,7 +376,7 @@ Remap this dataset using specified callable.
 
 ## `RemapKeyValue`
 ```php
-$Data->RemapKeyValue( callable $Func ): static;
+$Data->RemapKeyValue( mixed $Func ): static;
 ```
 
 Remap this dataset using specified callable.
@@ -361,9 +385,31 @@ Remap this dataset using specified callable.
 
 
 
+## `Roll`
+```php
+$Data->Roll( mixed $Func, mixed $Initial ): mixed;
+```
+
+Accumulate value by iterating over each item with the specified callable.
+
+> `Func`: `fn(mixed $Value, mixed $Carry)`
+
+
+
+## `RollKeyValue`
+```php
+$Data->RollKeyValue( mixed $Func, mixed $Initial ): mixed;
+```
+
+Accumulate value by iterating over each item with the specified callable.
+
+> `Func`: `fn(mixed $Key, mixed $Value, mixed $Carry)`
+
+
+
 ## `Set`
 ```php
-$Data->Set( string|int $Key, mixed $Value ): static;
+$Data->Set( mixed $Key, mixed $Value ): static;
 ```
 
 Set a specific key-value.
@@ -379,7 +425,7 @@ Sort the dataset by its keys.
 
 ## `SortByKey`
 ```php
-$Data->SortByKey( ?callable $Func ): static;
+$Data->SortByKey( mixed $Func ): static;
 ```
 
 Sort the dataset by its keys.
@@ -390,7 +436,7 @@ Sort the dataset by its keys.
 
 ## `SortByValue`
 ```php
-$Data->SortByValue( ?callable $Func ): static;
+$Data->SortByValue( mixed $Func ): static;
 ```
 
 Sort the dataset by its values.
@@ -401,7 +447,7 @@ Sort the dataset by its values.
 
 ## `Unset`
 ```php
-$Data->Unset( string|int $Key ): static;
+$Data->Unset( mixed $Key ): static;
 ```
 
 Unset a specific key-value.
@@ -409,7 +455,7 @@ Unset a specific key-value.
 
 ## `Write`
 ```php
-$Data->Write( string $Filename ): static;
+$Data->Write( mixed $Filename ): static;
 ```
 
 Write this dataset to a file on disk (.json or .phson).
@@ -417,7 +463,7 @@ Write this dataset to a file on disk (.json or .phson).
 
 ## `__Construct`
 ```php
-new Datastore( iterable $Input ): void;
+new Datastore( mixed $Input ): void;
 ```
 
 No info provided.
@@ -425,7 +471,7 @@ No info provided.
 
 ## `FromString`
 ```php
-Datastore::FromString( string $Input, string $Delim ): static;
+Datastore::FromString( mixed $Input, mixed $Delim ): static;
 ```
 
 Factory to create datastore by string explosion.
@@ -433,7 +479,7 @@ Factory to create datastore by string explosion.
 
 ## `New`
 ```php
-Datastore::New( iterable $Input ): static;
+Datastore::New( mixed $Input ): static;
 ```
 
 Factory style constructor.
