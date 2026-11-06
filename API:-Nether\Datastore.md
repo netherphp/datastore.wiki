@@ -1,5 +1,3 @@
-# Class: Nether\Datastore ######################################################
-
 In addition to the following API, the Datastore class implements the following
 SPL interfaces:
 
