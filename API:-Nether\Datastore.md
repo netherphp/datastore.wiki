@@ -1,543 +1,627 @@
-## `AddProtectedKey`
+# Class: Nether\Datastore ######################################################
+
+In addition to the following API, the Datastore class implements the following
+SPL interfaces:
+
+* `ArrayAccess`
+* `Countable`
+* `Iterator`
+
+## Getting Started #############################################################
+
+The primary way to initialise a datastore object is to give it an iterable thing
+of things.
+
 ```php
-$Data->AddProtectedKey( mixed $Key, mixed $Strip ): static;
+$Data = new Datastore([ ... ]);
 ```
 
-No info provided.
-
-
-## `Blend`
 ```php
-$Data->Blend( mixed $Input ): static;
+$Data = Datastore::New([ ... ]);
 ```
 
-Append input to end of dataset without overwriting existing keys.
+There are additional factory methods for more specific cases.
 
 
-## `BlendStart`
 ```php
-$Data->BlendStart( mixed $Input ): static;
+// from a file on disk
+$Data = Datastore::FromFile('cache/posts.json');
 ```
 
-Prepend input to start of dataset without overwriting existing keys.
-
-
-## `Clear`
 ```php
-$Data->Clear( void ): static;
+// from an exploded string
+$Data = Datastore::FromString('asdf');
 ```
 
-Empty the entire dataset.
-
-
-## `ClearProtectedKeys`
 ```php
-$Data->ClearProtectedKeys( void ): static;
+// from a delimited string
+$Data = Datastore::FromString('a|s|d|f', '|');
 ```
 
-No info provided.
-
-
-## `Copy`
 ```php
-$Data->Copy( void ): static;
+// from a merged set of lists
+$Data = Datastore::FromStackMerge($List1, $List2, $List3);
 ```
 
-Perform a shallow copy of the dataset.
-
-
-## `Count`
 ```php
-$Data->Count( void ): int;
+// from a blended set of lists
+$Data = Datastore::FromStackBlend($List1, $List2, $List3);
 ```
 
-Get how many items are in this dataset.
+--------------------------------------------------------------------------------
 
+There are two events fired during construction, one before and one after the
+supplied data is stored within itself. Classes can extend the datastore, and
+override these methods to preconfigure any needs.
 
-## `Define`
+#### `->OnPrepare(void): void`
+
+Called before the data is Imported. This would be a good place to define any
+import filters needed.
+
+#### `->OnReady(void): void`
+
+Called after the data is imported. This could used to post process the imported
+data to fit whatever needs.
+
+## Dataset API #################################################################
+
+#### `->Import(iterable $Input): $this`
+
+Import the supplied data to use. Any defined Import Filters will be applied to
+the data as it is imported.
+
 ```php
-$Data->Define( mixed $Key, mixed $Value ): static;
+$Data->Import([ 'One'=> 1, 'Two'=> 2, 'Three'=> 3 ]);
 ```
 
-Set a key-value only if the key does not already exist.
+#### `->Load(string $Filename): $this`
 
+Import data from the sepcified file on disk. Any defined Import Filters will be
+applied to the data as it is loaded.
 
-## `Distill`
 ```php
-$Data->Distill( mixed $Func ): static;
+$Data->Load('cache/posts.json');
 ```
 
-Distill a new dataset using specified filter callable.
+> If the file ends with `.json` it is expected to be a valid JSON object.
+> Otherwise it is expected to be valid PHSON (from PHP's built-in serialize()).
 
-> `Func`: `fn(mixed $Value): bool $Keep`
+--------------------------------------------------------------------------------
 
+#### `->Export(void): array`
 
+Export the current working dataset as an array.
 
-## `DistillKeyValue`
 ```php
-$Data->DistillKeyValue( mixed $Func ): static;
+$Raw = $Data->Export();
 ```
 
-Distill a new dataset using specified filter callable.
+#### `->Write(string $Filename): $this`
 
-> `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+Export the current working dataset to the specified file on disk.
 
-
-
-## `Each`
 ```php
-$Data->Each( mixed $Func, mixed $Args ): static;
+$Data->Write('cache/posts.json');
 ```
 
-Run specified callable for every item in this dataset.
+> If the file ends with `.json` it will write a JSON format file.
+> Otherwise it will write PHSON format (from PHP's built-in serialize()).
 
-> `Func`: `fn(mixed $Value): void`
+## Filtering API ###############################################################
 
+There are two types of filters that can be used: Value (runs when a value is
+fetched) and Import (runs when a value is stored). There are no filters by
+default.
 
+* Value filters can be defined at any time as they do not alter the stored
+  data, rather executed each time the value is read out.
 
-## `EachKeyValue`
+* Import Filters should be defined before the datastore is populated.
+  Values already stored within will not be filtered until the next time
+  they are updated.
+
+#### `->SetValueFilter(string $Key, callable|array $Func): $this`
+
+Set a Value Filter for a specific key. Can take either a callable function or
+a list of them to run in series. Data will be run through the filters each
+time they are read.
+
 ```php
-$Data->EachKeyValue( mixed $Func, mixed $Args ): static;
+// make sure we always get an integer back.
+$Data->Set('ID', $_GET['id']);
+$Data->SetValueFilter('ID', fn(mixed $V)=> (int)$V);
+
+var_dump($Data->Get('ID'));
 ```
 
-Run specified callable for every item in this dataset.
+> $Func: fn(mixed $Value): mixed
 
-> `Func`: `fn(mixed $Key, mixed $Value): void`
+#### `->UnsetValueFilter(string $Key): $this`
 
+Unset Value Filters for a specific key.
 
-
-## `Export`
 ```php
-$Data->Export( void ): array;
+// make sure we always get an integer back.
+$Data->UnsetValueFilter('ID');
 ```
 
-Return the internal dataset array.
+--------------------------------------------------------------------------------
 
+#### `->SetImportFilter(string $Key, callable|array $Func): $this`
 
-## `Filter`
+Set Import Filters for a specific key. Can take either a callable function or
+a list of them to run in series. Data will be run through the defined filters
+when they are added or updated.
+
 ```php
-$Data->Filter( mixed $Func ): static;
+// make sure we only ever store an integer here.
+$Data->SetImportFilter('ID', fn(mixed $V)=> (int)$V);
+$Data->Set('ID', $_GET['id']);
+
+var_dump($Data->Get('ID'));
 ```
 
-Modify this dataset using specified filter callable.
+> $Func: fn(mixed $Value): mixed
 
-> `Func`: `fn(mixed $Value): bool $Keep`
+#### `->UnsetImportFilter(string $Key): $this`
 
+Unset Import Filters for a specific key.
 
-
-## `FilterKeyValue`
 ```php
-$Data->FilterKeyValue( mixed $Func ): static;
+$Data->UnsetImportFilter('ID');
 ```
 
-Modify this dataset using specified filter callable.
+## Protection API ##############################################################
 
-> `Func`: `fn(mixed $Key, mixed $Value): bool $Keep`
+The protection API is an aid to guard values from being dumped by debugging
+tools like `var_dump()` and `print_r()`. The data is not altered in any way, 
+only masked when printed by anything using PHP's magic `__debugInfo` system.
 
+Use case: about to `var_dump()` something you probably shouldn't, like a
+configuration, but nothing can stop it because you are an agent of chaos.
+Someone smarter than you can use this to flag things like misc API keys when
+they define them, to try and avoid you shooting yourself later.
 
+#### `->SetProtectedKey(int|string $Key, bool $Strip=FALSE): $this`
 
-## `Get`
+Add a key to protect from debugging info.
+
 ```php
-$Data->Get( mixed $Key, mixed $Default ): mixed;
+$Data->SetProtectedKey('APIKEY');
+var_dump($Data);
 ```
 
-Retrieve a key-value if it exists, otherwise return default value.
+> If `$Strip` is FALSE it will print "`[protected thing]`" in place of the value.
 
+> If `$Strip` is TRUE it will completely omit the key as if it does not exist.
 
-## `GetFirstKey`
+#### `->UnsetProtectedKey(int|string $Key): $this`
+
+Remove a key from debugging protection.
+
 ```php
-$Data->GetFirstKey( void ): mixed;
+$Data->UnsetProtectedKey('APIKEY');
+var_dump($Data);
 ```
 
-Return the first key in this dataset.
+## Input/Output API ############################################################
 
+#### `->Set(int|string $Key, mixed $Value): $this`
 
-## `GetFirstValue`
+Set and or overwrite the specified key to the specified value. Value will be transformed by any Import Filters that were defined for that key before stored.
+
 ```php
-$Data->GetFirstValue( void ): mixed;
+$Data->Set('ID', 42);
 ```
 
-Return the first value in this dataset.
+#### `->Define(int|string $Key, mixed $Value): $this`
 
+Same as `Set()` except if the key already exists, it will NOT be overwritten.
+Useful for setting default config values late if some user config has already
+been supplied.
 
-## `GetKeys`
 ```php
-$Data->GetKeys( void ): static;
+$Data->Define('ID', 69);
 ```
 
-Return a list of the keys in this dataset.
+#### `->Unset(int|string $Key): $this`
 
+Removes the key and value from the datastore.
 
-## `GetLastKey`
 ```php
-$Data->GetLastKey( void ): mixed;
+$Data->Unset('ID');
 ```
 
-Return the first key in this dataset.
+--------------------------------------------------------------------------------
 
+#### `->Count(void): int`
 
-## `GetLastValue`
+Return how many items are stored.
+
 ```php
-$Data->GetLastValue( void ): mixed;
+$Num = $Data->Count();
 ```
 
-Return the last value in this dataset.
+#### `->Has(int|string $Key): bool`
 
+Check if a key exists. Does not care what the value of that key is, only that
+we have one.
 
-## `GetValues`
 ```php
-$Data->GetValues( void ): static;
+if($Data->Has('ID'))
+printf('dataset contains an ID.%s', PHP_EOL);
 ```
 
-Return a list of the values in this dataset.
+#### `->Get(int|string $Key): mixed`
 
+Fetch a specific value. Value will be transformed by any Value Filters that
+were defined before it hands it back to you.
 
-## `Has`
 ```php
-$Data->Has( mixed $Key ): bool;
+printf('ID: %d.%s', $Data->Get('ID'), PHP_EOL);
 ```
 
-Check if a key exists in the dataset.
+#### `->Pick(int|string ...$Keys): Datastore`
 
+Fetch a list of values. Values will be transformed by any Value Filters that
+were defined before it hands them back to you.
 
-## `Import`
 ```php
-$Data->Import( mixed $Input ): static;
+$List = $Data->Pick('One', 'Two', 'Three');
+printf('picked %d things.%s', $List->Count(), PHP_EOL);
 ```
 
-Populate the internal dataset with the specified data.
+--------------------------------------------------------------------------------
 
+#### `->Push(mixed $Item): $this`
+#### `->PushFirst(mixed $Item): $this`
 
-## `IsEmpty`
+Append an item to either end of the dataset.
+
 ```php
-$Data->IsEmpty( void ): bool;
+$Users->Push($Who);
 ```
 
-Check if the dataset has had anything put into it.
+#### `->Pop(mixed $Item): $this`
+#### `->PopFirst(mixed $Item): $this`
 
+Pop off an item from either end of the dataset.
 
-## `IsFalse`
 ```php
-$Data->IsFalse( mixed $Key ): bool;
+$Who = $Users->Pop();
 ```
 
-No info provided.
+## Data Processing API #########################################################
 
+#### `->SortByKey(?callable $Func=NULL): $this`;
+#### `->SortByValue(?callable $Func=NULL): $this`;
 
-## `IsFalseEnough`
+Sort an array with the specified callable. If no callable provided then uses
+the default PHP ksort() and asort() functions.
+
 ```php
-$Data->IsFalseEnough( mixed $Key ): bool;
+$Users->Sort(fn(User $A, User $B)=> $A->Username <=> $B->Username);
 ```
 
-No info provided.
+--------------------------------------------------------------------------------
 
+#### `->Each(callable $Func): $this`
 
-## `IsFirstKey`
+> $Func: fn(mixed $Value) => void
+
+#### `->EachKeyValue(callable $Func): $this`
+
+> $Func: fn(mixed $Key, mixed $Value) => void
+
+Run a callable for each item in the dataset.
+
 ```php
-$Data->IsFirstKey( mixed $Key ): bool;
+// debug dump of users.
+$Users->Each(fn(User $Who)=> var_dump($Who));
 ```
 
-Check if the specified key is the first in this dataset.
+--------------------------------------------------------------------------------
 
+#### `->Map(callable $Func): Datastore`
 
-## `IsLastKey`
+> $Func: fn(mixed $Value) => mixed
+
+#### `->MapKeyValue(callable $Func): Datastore`
+
+> $Func: fn(mixed $Key, mixed $Value) => mixed
+
+Map the dataset to a new Datastore object using the specified callable.
+
 ```php
-$Data->IsLastKey( mixed $Key ): bool;
+// make a list of email addresses.
+$Emails = $Users->Map(fn(Users $Who)=> $Who->Email));
 ```
 
-Check if the specified key is the last in this dataset.
+--------------------------------------------------------------------------------
 
+#### `->Remap(callable $Func): $this`
 
-## `IsList`
+> $Func: fn(mixed $Value) => mixed
+
+#### `->RemapKeyValue(callable $Func): $this`
+
+> $Func: fn(mixed $Key, mixed $Value) => mixed
+
+Map this dataset in place using the specified callable.
+
 ```php
-$Data->IsList( void ): bool;
+// just keep a list of email addresses.
+$Users->Remap(fn(Users $Who)=> $Who->Email));
 ```
 
-Check if this dataset is a "list" meaning cleanly numerically indexed.
+--------------------------------------------------------------------------------
 
+#### `->Distill(callable $Func): Datastore`
 
-## `IsNull`
+> $Func: fn(mixed $Value) => bool
+
+#### `->DistillKeyValue(callable $Func): Datastore`
+
+> $Func: fn(mixed $Key, mixed $Value) => bool
+
+Distill the dataset into a new Datastore object using the specified callable
+filter function. Returning TRUE from the callable keeps the item, returning
+FALSE discards it.
+
 ```php
-$Data->IsNull( mixed $Key ): bool;
+// get a list of only users who opt in.
+$OptedIn = $Users->Distill(fn(User $Who)=> $Who->HasOptedIn('email'));
 ```
 
-No info provided.
+--------------------------------------------------------------------------------
 
+#### `->Filter(callable $Func): $this`
 
-## `IsNullEnough`
+> $Func: fn(mixed $Value) => bool
+
+#### `->FilterKeyValue(callable $Func): $this`
+
+> $Func: fn(mixed $Key, mixed $Value) => bool
+
+Filter the dataset in place using the specified callable filter function Returning TRUE from the callable keeps the item, returning FALSE discards it.
+
 ```php
-$Data->IsNullEnough( mixed $Key ): bool;
+// keep only users who opt in
+$Users->Filter(fn(User $Who)=> $Who->HasOptedIn('email'));
 ```
 
-No info provided.
+--------------------------------------------------------------------------------
 
+#### `->Reindex(void): $this`
+#### `->ReindexKeyValue(callable $Func): $this`
 
-## `IsTrue`
+> $Func: fn(mixed $Key, mixed $Value) => bool
+
+Reindex this dataset. The simple version will turn it into a simple numerically
+sequenced list. The complex version has a few different behaviours depending on
+the return supplied callable.
+
+	* NULL
+	Nothing happens. Key and value remain unchanged.
+
+	* bool FALSE
+	Key and data is removed from the dataset completely.
+	
+	* string <key>
+	Data is moved to the new key name.
+	
+	* array [ <key>, <value> ]
+	Data is moved to the new key name, and the value overwritten with the
+	supplied value.
+
 ```php
-$Data->IsTrue( mixed $Key ): bool;
+// listify dataset after filtering left indexing gaps.
+$Data->Reindex();
 ```
 
-No info provided.
-
-
-## `IsTrueEnough`
 ```php
-$Data->IsTrueEnough( mixed $Key ): bool;
+// snake_case to PascalCase the dataset key names.
+$Data->ReindexKeyValue(
+	fn(string $Key, mixed $Val)
+	=> str_replace(' ', '', ucwords(str_replace('_', ' ', $Key)))
+);
 ```
 
-No info provided.
+--------------------------------------------------------------------------------
 
+#### `->Roll(callable $Func, mixed $Initial=0): mixed`
 
-## `Join`
+> $Func: fn(mixed $Value, mixed $Prev) => bool
+
+#### `->RollKeyValue(callable $Func, mixed $Initial=0): mixed`
+
+> $Func: fn(mixed $Key, mixed $Value, mixed $Prev) => bool
+
+Perform a rollup operation (accumulation / reduce) by walking across all items
+carrying a value that they can alter with the supplied callable.
+
 ```php
-$Data->Join( mixed $Delim ): string;
+// calculate total points in current economy.
+$Total = $Users->Roll(fn(User $Who, int $Prev)=> $Prev + $Who->Points);
 ```
 
-Join together as a string using specified delimiter.
+## Misc Utility Methods ########################################################
 
+#### `->Join(string $Delim): string`
 
-## `Load`
+Join each item together into a giant string using the specified delimiter.
+
 ```php
-$Data->Load( mixed $Filename ): static;
+// get a pipe delimited list of things.
+$Row = $Data->Join('|');
 ```
 
-Populate the internal dataset from a file on disk (.json or .phson).
+#### `->Shuffle(void): $this`
 
+Randmise the order of this dataset.
 
-## `Map`
 ```php
-$Data->Map( mixed $Func ): static;
+$Data->Shuffle();
 ```
 
-Map a new dataset mapped using specified callable.
+#### `->Keys(void): Datastore`
 
-> `Func`: `fn(mixed $Value): mixed`
+Fetch a list of all the keys for this dataset.
 
-
-
-## `MapKeyValue`
 ```php
-$Data->MapKeyValue( mixed $Func ): static;
+$Keys = $Data->GetKeys();
 ```
 
-Map a new dataset mapped using specified callable.
+#### `->Values(void): Datastore`
 
-> `Func`: `fn(mixed $Key, mixed $Value): mixed`
+Fetch a list of all the values in this dataset.
 
-
-
-## `Merge`
 ```php
-$Data->Merge( mixed $Input ): static;
+$Vals = $Data->GetValues();
 ```
 
-Append input to end of dataset overwriting existing keys.
+#### `->GetFirstKey(void): bool`
 
+Get the first key of this dataset.
 
-## `MergeStart`
 ```php
-$Data->MergeStart( mixed $Input ): static;
+$First = $Data->GetFirstKey();
 ```
 
-Prepend input to start of dataset overwriting existing keys.
+#### `->GetLastKey(void): bool`
 
+Get the last key of this dataset.
 
-## `Pop`
 ```php
-$Data->Pop( void ): mixed;
+$Last = $Data->GetLastKey();
 ```
 
-Pop an item off the end of the dataset.
+#### `->GetFirstValue(void): bool`
 
+Get the first value in this dataset.
 
-## `PopFirst`
 ```php
-$Data->PopFirst( void ): mixed;
+$First = $Data->GetFirstValue();
 ```
 
-Pop an item off the start of the dataset.
+#### `->GetLastValue(void): bool`
 
+Get the last value in this dataset.
 
-## `Push`
 ```php
-$Data->Push( mixed $Value ): static;
+$Last = $Data->GetLastValue();
 ```
 
-Push a new item onto the end of the dataset.
+## Value Test API ##############################################################
 
+#### `->IsEmpty(void): bool`
 
-## `PushFirst`
+Test if the dataset is empty.
+
 ```php
-$Data->PushFirst( mixed $Value ): static;
+if($Data->IsEmpty())
+echo 'Dataset is empty.', PHP_EOL;
 ```
 
-Push a new item onto the start of the dataset.
+#### `->IsFirstKey(string $Key): bool`
 
+Test if specified key is the first key in this dataset.
 
-## `Reindex`
 ```php
-$Data->Reindex( void ): static;
+foreach($Data as $Key => $Val) {
+	if($Data->IsFirstKey($Key))
+	echo '<ul>';
+
+	// ...
+}
 ```
 
-Reindex dataset into cleanly numerically indexed list.
+#### `->IsLastKey(string $Key): bool`
 
+Test if specified key is the last key in this dataset.
 
-## `ReindexKeyValue`
 ```php
-$Data->ReindexKeyValue( mixed $Func ): static;
+foreach($Data as $Key => $Val) {
+	
+	// ...
+
+	if($Data->IsLastKey($Key))
+	echo '</ul>';
+}	
 ```
 
-Reindex this dataset using the specified callable.
+--------------------------------------------------------------------------------
 
-> `Func`: `fn(mixed $Key, mixed $Value): NULL`
+#### `->IsTrue(string $Key): bool`
 
-Leave key and value unchanged.
-> `Func`: `fn(mixed $Key, mixed $Value): FALSE`
+Test if the specified item is boolean TRUE.
 
-Remove key and data from set.
-> `Func`: `fn(mixed $Key, mixed $Value): int|string`
-
-Move existing data to specified key.
-> `Func`: `fn(mixed $Key, mixed $Value): array<k,v>`
-
-Move data to the specified key with the specified data.
-
-
-## `Remap`
 ```php
-$Data->Remap( mixed $Func ): static;
+if($Config->IsTrue('something'))
+PerformFeatureSomething();
 ```
 
-Remap this dataset using specified callable.
+#### `->IsTrueEnough(string $Key): bool`
 
-> `Func`: `fn(mixed $Value): mixed`
+Test if the specified value is boolean TRUE, or something that evaluates to
+true. This test differs from PHP's default handlng of what is trueish.
 
+> TRUE, 1, '1', 'T', 'TRUE', 'Y', 'YES' [case-insensitive]
 
-
-## `RemapKeyValue`
 ```php
-$Data->RemapKeyValue( mixed $Func ): static;
+if($Config->IsTrueEnough('something'))
+PerformFeatureSomething();
 ```
 
-Remap this dataset using specified callable.
+#### `->IsFalse(string $Key): bool`
 
-> `Func`: `fn(mixed $Key, mixed $Value): mixed`
+Test if the specified item is boolean FALSE.
 
-
-
-## `RemoveProtectedKey`
 ```php
-$Data->RemoveProtectedKey( mixed $Key ): static;
+if($Config->IsFalse('something')) {
+	echo 'skipping feature: Something', PHP_EOL;
+	return;
+}
 ```
 
-No info provided.
+#### `->IsFalseEnough(string $Key): bool`
 
+Test if the specified value is boolean FALSE, or something that evaluates to
+false. This test differs from PHP's default handlng of what is falsy.
 
-## `Roll`
+> NULL, FALSE, 0, '0', 'F', 'FALSE', 'N', 'NO' [case-insensitive]
+
 ```php
-$Data->Roll( mixed $Func, mixed $Initial ): mixed;
+if($Config->IsFalseEnough('something')) {
+	echo 'skipping feature: Something', PHP_EOL;
+	return;
+}
 ```
 
-Accumulate value by iterating over each item with the specified callable.
+> (also anything not coverved by IsTrueEnough, example: 'asdf')
 
-> `Func`: `fn(mixed $Value, mixed $Carry)`
+#### `->IsNull(string $Key): bool`
 
+Test if the specified item is literal NULL and/or undefined.
 
-
-## `RollKeyValue`
 ```php
-$Data->RollKeyValue( mixed $Func, mixed $Initial ): mixed;
+if($Config->IsNull('something')) {
+	echo 'missing configuration for something', PHP_EOL;
+	return;
+}
 ```
 
-Accumulate value by iterating over each item with the specified callable.
+#### `->IsNullEnough(string $Key): bool`
 
-> `Func`: `fn(mixed $Key, mixed $Value, mixed $Carry)`
+Test if the specified value is literal NULL, or something that evaluates to
+NULL. This test differs from PHP's default handlng of what is nullish.
 
+> NULL, '', 'NULL' [case-insensitive]
 
-
-## `Set`
 ```php
-$Data->Set( mixed $Key, mixed $Value ): static;
+if($Config->IsNullEnough('something')) {
+	echo 'missing configuration for something', PHP_EOL;
+	return;
+}
 ```
-
-Set a specific key-value.
-
-
-## `Shuffle`
-```php
-$Data->Shuffle( void ): static;
-```
-
-Sort the dataset by its keys.
-
-
-## `SortByKey`
-```php
-$Data->SortByKey( mixed $Func ): static;
-```
-
-Sort the dataset by its keys.
-
-> `Func`: `fn(mixed $A, mixed $B): int`
-
-
-
-## `SortByValue`
-```php
-$Data->SortByValue( mixed $Func ): static;
-```
-
-Sort the dataset by its values.
-
-> `Func`: `fn(mixed $A, mixed $B): int`
-
-
-
-## `Unset`
-```php
-$Data->Unset( mixed $Key ): static;
-```
-
-Unset a specific key-value.
-
-
-## `Write`
-```php
-$Data->Write( mixed $Filename ): static;
-```
-
-Write this dataset to a file on disk (.json or .phson).
-
-
-## `__Construct`
-```php
-new Datastore( mixed $Input ): void;
-```
-
-No info provided.
-
-
-## `__DebugInfo`
-```php
-$Data->__DebugInfo( void ): array;
-```
-
-No info provided.
-
-
-## `FromString`
-```php
-Datastore::FromString( mixed $Input, mixed $Delim ): static;
-```
-
-Factory to create datastore by string explosion.
-
-
-## `New`
-```php
-Datastore::New( mixed $Input ): static;
-```
-
-Factory style constructor.
-
-
